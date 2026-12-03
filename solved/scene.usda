@@ -1,0 +1,185 @@
+#usda 1.0
+(
+    defaultPrim = "RimTraverse"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "Workshop mission: drive 500 m from the landing site to a crater rim."
+)
+
+def Xform "RimTraverse" (
+    prepend references = @lunco://scenes/base/lunar_surface.usda@</LunarSurface>
+    kind = "assembly"
+)
+{
+    over "Sun"
+    {
+        double3 xformOp:rotateXYZ = (-30.0, 40.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+    def Plane "Ground" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "LunCoTerrainAPI", "MaterialBindingAPI"]
+    )
+    {
+        token lunco:terrain:surfaceRole = "flat-site"
+        double width = 1.0
+        double length = 1.0
+        token axis = "Y"
+        double3 xformOp:scale = (1400.0, 1.0, 1400.0)
+        uniform token[] xformOpOrder = ["xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.32, 0.31, 0.33)]
+        bool physics:collisionEnabled = true
+        rel material:binding:physics = </RimTraverse/PhysicsMaterials/Friction_1_0>
+    }
+    def Mesh "Ridge" (
+        doc = "A 4 m ridge across the direct line, with 25 degree sides."
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        uniform token physics:approximation = "convexHull"
+        point3f[] points = [(-30.000, -0.200, -240.000), (-30.000, 0.000, -240.000), (-30.000, 4.000, -248.578), (-30.000, 4.000, -254.578), (-30.000, 0.000, -263.156), (-30.000, -0.200, -263.156), (30.000, -0.200, -240.000), (30.000, 0.000, -240.000), (30.000, 4.000, -248.578), (30.000, 4.000, -254.578), (30.000, 0.000, -263.156), (30.000, -0.200, -263.156)]
+        int[] faceVertexCounts = [6, 6, 4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 11, 10, 9, 8, 7, 6, 0, 6, 7, 1, 1, 7, 8, 2, 2, 8, 9, 3, 3, 9, 10, 4, 4, 10, 11, 5, 5, 11, 6, 0]
+        uniform token subdivisionScheme = "none"
+        color3f[] primvars:displayColor = [(0.36, 0.33, 0.31)]
+        rel material:binding:physics = </RimTraverse/PhysicsMaterials/Friction_1_0>
+    }
+    def Mesh "RimSlope" (
+        doc = "The outer slope of the crater rim, 8 degrees."
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        uniform token physics:approximation = "convexHull"
+        point3f[] points = [(-60.000, -0.200, -440.000), (-60.000, 0.000, -440.000), (-60.000, 8.432, -500.000), (-60.000, 8.432, -530.000), (-60.000, -0.200, -530.000), (60.000, -0.200, -440.000), (60.000, 0.000, -440.000), (60.000, 8.432, -500.000), (60.000, 8.432, -530.000), (60.000, -0.200, -530.000)]
+        int[] faceVertexCounts = [5, 5, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 2, 3, 4, 9, 8, 7, 6, 5, 0, 5, 6, 1, 1, 6, 7, 2, 2, 7, 8, 3, 3, 8, 9, 4, 4, 9, 5, 0]
+        uniform token subdivisionScheme = "none"
+        color3f[] primvars:displayColor = [(0.40, 0.38, 0.36)]
+        rel material:binding:physics = </RimTraverse/PhysicsMaterials/Friction_1_0>
+    }
+    def Camera "Avatar" (
+        prepend apiSchemas = ["LunCoCameraAPI", "LunCoAvatarAPI"]
+    )
+    {
+        uniform bool lunco:avatar = true
+        double3 lunco:cameraLookAt = (0.0, 3.0, -60.0)
+        double3 xformOp:translate = (5.0, 5.5, 32.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def "Controls" (
+            prepend references = @lunco://vessels/control_profiles.usda@</AvatarControls>
+        )
+        {
+        }
+    }
+    def Xform "Rover" (
+        prepend references = @lunco://vessels/rovers/skid_rover.usda@</SkidRover>
+        variants = { string "power" = "battery" }
+    )
+    {
+        rel programs = </RimTraverse/Route/Program>
+        double3 xformOp:translate = (0.0, 1.1, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        over "Battery"
+        {
+            float inputs:capacity = 15.0
+            float inputs:soc_init = 1.0
+        }
+    }
+    def Scope "Estimator" (
+        prepend apiSchemas = ["LunCoProgramAPI"]
+    )
+    {
+        uniform token info:implementationSource = "sourceAsset"
+        uniform asset info:sourceAsset = @twin:/models/EnergyEstimator.mo@
+        float inputs:soc
+        float inputs:soc.connect = </RimTraverse/Rover.outputs:soc>
+        float inputs:velocity_x
+        float inputs:velocity_x.connect = </RimTraverse/Rover.outputs:velocity_x>
+        float inputs:velocity_z
+        float inputs:velocity_z.connect = </RimTraverse/Rover.outputs:velocity_z>
+        float outputs:distance_m
+        float outputs:soc_per_m
+        float outputs:predicted_soc
+    }
+    def Scope "Route"
+    {
+        def Scope "Program" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @lunco://scenarios/route_follow.rhai@
+            float inputs:enabled = 0.0
+            rel inputs:subject = </RimTraverse/Rover>
+        }
+        def Xform "P0" (
+            prepend references = @lunco://markers/route_point.usda@</RoutePoint>
+        )
+        {
+            string lunco:billboard:text = "P0 · START LEG"
+            double3 xformOp:translate = (0, 0.00, -125)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            over "Trigger"
+            {
+                token lunco:triggerZone = "route_P0"
+            }
+        }
+        def Xform "P1" (
+            prepend references = @lunco://markers/route_point.usda@</RoutePoint>
+        )
+        {
+            string lunco:billboard:text = "P1 · RIDGE NEAR SIDE"
+            double3 xformOp:translate = (45, 0.00, -225)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            over "Trigger"
+            {
+                token lunco:triggerZone = "route_P1"
+            }
+        }
+        def Xform "P2" (
+            prepend references = @lunco://markers/route_point.usda@</RoutePoint>
+        )
+        {
+            string lunco:billboard:text = "P2 · RIDGE FAR SIDE"
+            double3 xformOp:translate = (45, 0.00, -280)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            over "Trigger"
+            {
+                token lunco:triggerZone = "route_P2"
+            }
+        }
+        def Xform "P3" (
+            prepend references = @lunco://markers/route_point.usda@</RoutePoint>
+        )
+        {
+            string lunco:billboard:text = "P3 · RIM APPROACH"
+            double3 xformOp:translate = (0, 0.00, -400)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            over "Trigger"
+            {
+                token lunco:triggerZone = "route_P3"
+            }
+        }
+        def Xform "P4" (
+            prepend references = @lunco://markers/route_point.usda@</RoutePoint>
+        )
+        {
+            string lunco:billboard:text = "P4 · CRATER RIM"
+            double3 xformOp:translate = (0, 8.43, -508)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            over "Trigger"
+            {
+                token lunco:triggerZone = "route_P4"
+            }
+        }
+    }
+    def Scope "MissionCheck"
+    {
+        def Scope "Program" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/mission_check.rhai@
+        }
+    }
+}

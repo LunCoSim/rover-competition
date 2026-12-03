@@ -1,0 +1,167 @@
+#usda 1.0
+(
+    defaultPrim = "RimTraverse"
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    doc = "Battery sweep: five rovers drive the route from scene.usda side by side, each with another battery."
+)
+
+def Xform "RimTraverse" (
+    prepend references = @./scene.usda@</RimTraverse>
+)
+{
+    over "Avatar"
+    {
+        double3 xformOp:translate = (0.0, 7.0, 46.0)
+    }
+    over "MissionCheck" (
+        active = false
+    )
+    {
+    }
+    over "Estimator" (
+        active = false
+    )
+    {
+    }
+    over "Rover" (
+        active = false
+    )
+    {
+    }
+    over "Route" (
+        active = false
+    )
+    {
+    }
+    def Xform "RoverA" (
+        prepend references = @./scene.usda@</RimTraverse/Rover>
+    )
+    {
+        rel programs = </RimTraverse/RouteA/Program>
+        double3 xformOp:translate = (-8.0, 1.1, 0.0)
+        bool lunco:billboard = true
+        string lunco:billboard:text = "12 Ah"
+        over "Battery"
+        {
+            float inputs:capacity = 12.0
+        }
+    }
+    def Xform "RouteA" (
+        prepend references = @./scene.usda@</RimTraverse/Route>
+    )
+    {
+        double3 xformOp:translate = (-8.0, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        over "Program"
+        {
+            rel inputs:subject = </RimTraverse/RoverA>
+        }
+    }
+    def Xform "RoverB" (
+        prepend references = @./scene.usda@</RimTraverse/Rover>
+    )
+    {
+        rel programs = </RimTraverse/RouteB/Program>
+        double3 xformOp:translate = (-4.0, 1.1, 0.0)
+        bool lunco:billboard = true
+        string lunco:billboard:text = "13 Ah"
+        over "Battery"
+        {
+            float inputs:capacity = 13.0
+        }
+    }
+    def Xform "RouteB" (
+        prepend references = @./scene.usda@</RimTraverse/Route>
+    )
+    {
+        double3 xformOp:translate = (-4.0, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        over "Program"
+        {
+            rel inputs:subject = </RimTraverse/RoverB>
+        }
+    }
+    def Xform "RoverC" (
+        prepend references = @./scene.usda@</RimTraverse/Rover>
+    )
+    {
+        rel programs = </RimTraverse/RouteC/Program>
+        double3 xformOp:translate = (0.0, 1.1, 0.0)
+        bool lunco:billboard = true
+        string lunco:billboard:text = "14 Ah"
+        over "Battery"
+        {
+            float inputs:capacity = 14.0
+        }
+    }
+    def Xform "RouteC" (
+        prepend references = @./scene.usda@</RimTraverse/Route>
+    )
+    {
+        double3 xformOp:translate = (0.0, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        over "Program"
+        {
+            rel inputs:subject = </RimTraverse/RoverC>
+        }
+    }
+    def Xform "RoverD" (
+        prepend references = @./scene.usda@</RimTraverse/Rover>
+    )
+    {
+        rel programs = </RimTraverse/RouteD/Program>
+        double3 xformOp:translate = (4.0, 1.1, 0.0)
+        bool lunco:billboard = true
+        string lunco:billboard:text = "15 Ah"
+        over "Battery"
+        {
+            float inputs:capacity = 15.0
+        }
+    }
+    def Xform "RouteD" (
+        prepend references = @./scene.usda@</RimTraverse/Route>
+    )
+    {
+        double3 xformOp:translate = (4.0, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        over "Program"
+        {
+            rel inputs:subject = </RimTraverse/RoverD>
+        }
+    }
+    def Xform "RoverE" (
+        prepend references = @./scene.usda@</RimTraverse/Rover>
+    )
+    {
+        rel programs = </RimTraverse/RouteE/Program>
+        double3 xformOp:translate = (8.0, 1.1, 0.0)
+        bool lunco:billboard = true
+        string lunco:billboard:text = "16 Ah"
+        over "Battery"
+        {
+            float inputs:capacity = 16.0
+        }
+    }
+    def Xform "RouteE" (
+        prepend references = @./scene.usda@</RimTraverse/Route>
+    )
+    {
+        double3 xformOp:translate = (8.0, 0.0, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        over "Program"
+        {
+            rel inputs:subject = </RimTraverse/RoverE>
+        }
+    }
+    def Scope "Sweep"
+    {
+        def Scope "Program" (
+            prepend apiSchemas = ["LunCoProgramAPI"]
+        )
+        {
+            uniform token info:implementationSource = "sourceAsset"
+            uniform asset info:sourceAsset = @twin:/scenarios/tests/battery_sweep.rhai@
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "lunco.input-bindings.v1",
+  "command_bindings": {
+    "rim.lint": { "keys": ["KeyT"], "command": "RunLint", "arguments": [] }
+  }
+}

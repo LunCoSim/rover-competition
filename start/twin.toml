@@ -1,0 +1,17 @@
+name = "rim-traverse-start"
+version = "0.1.0"
+description = "Workshop mission, start state: reaches the rim but fails three of four requirements"
+
+[usd]
+default_scene = "scene.usda"
+scenes = ["scene.usda", "sweep.usda"]
+
+[sysml]
+root = "requirements/rim_traverse.sysml"
+paths = ["requirements"]
+
+[[verification.cases]]
+name = "RimTraverseRequirements::rimTraverse"
+scene = "scene.usda"
+script = "scenarios/tests/mission_check.rhai"
+verdict_channel = "RIM_TRAVERSE"
