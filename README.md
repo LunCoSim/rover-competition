@@ -77,3 +77,7 @@ the key or the command to make your own controls.
 
 The results above are from headless runs on 3 December 2026 with a development
 build of LunCoSim. Run both Twins on your own build before relying on them.
+
+## Licence
+
+MIT, see `LICENSE`.
