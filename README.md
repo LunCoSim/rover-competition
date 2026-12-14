@@ -1,9 +1,9 @@
 # Rover competition: crater rim traverse
 
 A workshop exercise for [LunCoSim](https://github.com/LunCoSim/lunco-sim), an
-open-source co-simulator for space missions. Install a
-[nightly build](https://github.com/LunCoSim/lunco-sim-updates/releases), then
-clone this repository and open one of the two Twins.
+open-source co-simulator for space missions. Install LunCoSim from
+[lunco.space/download](https://lunco.space/download), then clone this
+repository and open one of the two Twins.
 
 ![Five rovers at the start of the battery sweep](images/sweep-start.png)
 
@@ -18,7 +18,7 @@ four requirements are in `BRIEF.md` inside each Twin.
 
 ## Run it
 
-Open the folder `start` with File -> Open Folder/Twin... The drive starts by
+Open the folder `start` with **File → Open Folder/Twin…**. The drive starts by
 itself after two seconds. It takes about 10 minutes at normal speed, so use the
 headless run for checking. That takes about a minute:
 
