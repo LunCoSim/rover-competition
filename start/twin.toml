@@ -2,6 +2,9 @@ name = "rim-traverse-start"
 version = "0.1.0"
 description = "Workshop mission, start state: reaches the rim but fails three of four requirements"
 
+[documents]
+input_bindings = "input.json"
+
 [usd]
 default_scene = "scene.usda"
 scenes = ["scene.usda", "sweep.usda"]

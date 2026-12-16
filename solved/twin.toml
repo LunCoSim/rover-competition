@@ -2,6 +2,9 @@ name = "rim-traverse-solved"
 version = "0.1.0"
 description = "Workshop mission, solved state: 500 m to a crater rim, all four requirements pass"
 
+[documents]
+input_bindings = "input.json"
+
 [usd]
 default_scene = "scene.usda"
 scenes = ["scene.usda", "sweep.usda"]
