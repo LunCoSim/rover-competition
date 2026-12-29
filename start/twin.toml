@@ -1,3 +1,4 @@
+uuid = "f6eef537-6b93-4e2e-9fb6-7899d456a06a"
 name = "rim-traverse-start"
 version = "0.1.0"
 description = "Workshop mission, start state: reaches the rim but fails three of four requirements"

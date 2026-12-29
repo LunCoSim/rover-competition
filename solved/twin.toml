@@ -1,3 +1,4 @@
+uuid = "b8fd4d72-56be-4170-98c7-43de4e1c313f"
 name = "rim-traverse-solved"
 version = "0.1.0"
 description = "Workshop mission, solved state: 500 m to a crater rim, all four requirements pass"
