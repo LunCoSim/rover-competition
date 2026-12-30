@@ -5,7 +5,7 @@ open-source co-simulator for space missions. Install LunCoSim from
 [lunco.space/download](https://lunco.space/download), then clone this
 repository and open one of the two Twins.
 
-![Five rovers at the start of the battery sweep](images/sweep-start.png)
+![Five rovers at the start of the battery sweep](https://raw.githubusercontent.com/LunCoSim/rover-competition/f1dfd84bad5cd2601bf74cf74f3e692c3df49f15/images/sweep-start.png)
 
 Two complete Twins of the same mission. `start/` is what the students get.
 `solved/` is one answer to compare with, not the only one. The mission and its
@@ -43,7 +43,7 @@ R3, then the smallest battery that passes. It reuses `scene.usda`, so your route
 changes apply by themselves. To try other sizes, edit the `inputs:capacity`
 values in `sweep.usda`.
 
-![Sweep results on screen: 12 and 13 Ah fail, 14 Ah and above pass](images/sweep-result.png)
+![Sweep results on screen: 12 and 13 Ah fail, 14 Ah and above pass](https://raw.githubusercontent.com/LunCoSim/rover-competition/f1dfd84bad5cd2601bf74cf74f3e692c3df49f15/images/sweep-result.png)
 
 The script asks for 8x speed. How fast it really runs depends on the computer:
 one run took 6.5 minutes in the window on a busy machine, and about 3.5 minutes

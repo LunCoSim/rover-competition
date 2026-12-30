@@ -1,3 +1,5 @@
 .lunco/
 .cache/
 __pycache__/
+# pictures are made by the tools; the docs link to published ones
+images/
